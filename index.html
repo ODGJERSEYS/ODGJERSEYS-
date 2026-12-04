@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ODG JERSEYS | Premium & Affordable Football Jerseys</title>
 <meta name="description" content="Your Plug for Premium & Affordable Jerseys. Shop current, retro, national team and training football jerseys in Nigeria. Order easily on WhatsApp.">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#040806">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ODG JERSEYS">
 <meta property="og:title" content="ODG JERSEYS | Premium & Affordable Football Jerseys"><meta property="og:description" content="Your Plug for Premium & Affordable Jerseys. Shop current, retro, national team and training football jerseys in Nigeria. Order easily on WhatsApp.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300C853'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-size='14' fill='%23031a0c'%3EODG%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home">
@@ -17,16 +17,27 @@
 <section class="hero" id="hero">
   <div class="hero-bg" id="heroBg"></div>
   <div class="container hero-inner"><div class="hero-copy">
-    <p class="eyebrow">ODG JERSEYS</p>
+    <p class="eyebrow" id="heroEyebrow">New Season &bull; 2026</p>
     <h1 id="heroH1">YOUR NEXT JERSEY <span>STARTS HERE.</span></h1>
-    <p class="hero-sub" id="heroSub">Premium football jerseys. Affordable prices. Your identity, your style.</p>
-    <div class="hero-cta"><a class="btn btn-lg" id="heroCta" href="shop.html">Shop Now</a><a class="btn btn-ghost btn-lg" href="#drops">Latest Drops</a></div>
-    <ul class="hero-points"><li>Quality</li><li>Identity</li><li>Affordability</li></ul>
+    <p class="hero-sub" id="heroSub">Your plug for <b>premium and affordable</b> jerseys.</p>
+    <div class="hero-cta">
+      <a class="btn btn-lg" id="heroCta" href="shop.html"><span>Explore Collection</span><span aria-hidden="true">&#8599;</span></a>
+      <a class="btn btn-ghost btn-lg" href="shop.html?filters=1"><span>Browse Clubs</span></a>
+    </div>
   </div></div>
-  <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  <div class="container nums" aria-label="Why ODG JERSEYS">
+    <div class="num"><b>01</b><span>Premium<br>Quality</span></div>
+    <div class="num"><b>02</b><span>Fast<br>Response</span></div>
+    <div class="num"><b>03</b><span>WhatsApp<br>Ordering</span></div>
+  </div>
 </section>
 
-<section class="trust" aria-label="Why ODG JERSEYS"><div class="container trust-grid" id="trustGrid"></div></section>
+<section class="section" id="spotlight"><div class="container">
+  <div class="sec-head"><div><h2>Customer <em>Spotlight</em></h2></div></div>
+  <div class="spot-grid" id="spotGrid"></div>
+</div></section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
 
 <section class="section" id="drops"><div class="container">
   <div class="sec-head"><div><h2>Latest <em>Drops</em></h2><p>Fresh jerseys, just added.</p></div><a class="more" href="shop.html?new=1">View all new &rarr;</a></div>
@@ -40,18 +51,13 @@
 
 <section class="promo" id="promo" hidden><div class="container promo-in"><div><h2 id="promoTitle"></h2><p id="promoText"></p></div><a class="btn btn-lg" id="promoBtn" href="shop.html">Shop</a></div></section>
 
-<section class="section" id="spotlight"><div class="container">
-  <div class="sec-head"><div><h2>Customer <em>Spotlight</em></h2><p>What our customers say about ODG JERSEYS.</p></div></div>
-  <div class="spot-grid" id="spotGrid"></div>
-</div></section>
-
-<section class="section alt" id="about"><div class="container about-grid">
+<section class="section" id="about"><div class="container about-grid">
   <div class="about-copy">
     <p class="eyebrow">About ODG</p>
     <h2>More than <em>football shirts.</em></h2>
     <p>ODG JERSEYS is about identity, culture, confidence and personal style. Whether you&rsquo;re representing your favourite club, appreciating football history or simply looking for a jersey that fits your style, we make premium-looking football fashion affordable.</p>
     <p class="philosophy">The best jersey isn&rsquo;t always your club&rsquo;s. It&rsquo;s the one that feels right on you.</p>
-    <p style="margin-top:1.6rem"><a class="btn" href="about.html">Our story</a></p>
+    <p style="margin-top:1.6rem"><a class="btn" href="about.html"><span>Our story</span></a></p>
   </div>
   <div class="pillars">
     <div class="pillar"><b>Identity</b><span>Wear what says something about you.</span></div>
@@ -61,16 +67,16 @@
   </div>
 </div></section>
 
-<section class="section" id="vip"><div class="container vip-grid">
+<section class="section alt" id="vip"><div class="container vip-grid">
   <div class="vip-card" aria-label="ODG VIP thank-you card">
     <span class="tag">ODG VIP &middot; THANK YOU</span>
     <div class="off"><span id="vipPct">10</span>% OFF<small>YOUR NEXT PURCHASE</small></div>
-    <div class="foot"><span>Present this card on your next order</span><b>ODG JERSEYS</b></div>
+    <div class="foot"><span>Keep this card for your next order</span><b>ODG JERSEYS</b></div>
   </div>
   <div class="vip-copy">
     <p class="eyebrow">VIP thank-you card</p>
     <h2>Every order earns you <em><span id="vipPct2">10</span>% off</em> next time.</h2>
-    <p>We pack a VIP thank-you card with every order. Keep it and show it on your next purchase to get <span id="vipPct3">10</span>% off. It&rsquo;s our way of saying thanks for choosing ODG.</p>
+    <p>We pack a VIP thank-you card with every order. Keep it and use it on your next purchase to get <span id="vipPct3">10</span>% off. It&rsquo;s our way of saying thanks for choosing ODG.</p>
     <ol class="steps"><li>Place your order and receive your jersey.</li><li>Find your VIP card in the package.</li><li>Use it on your next order for your discount.</li></ol>
   </div>
 </div></section>

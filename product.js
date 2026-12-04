@@ -28,11 +28,7 @@
   $('#qp').addEventListener('click', () => { qty = Math.min(20, qty + 1); $('#qv').textContent = qty; });
   const needSize = () => { if (size) return false; const b = $('#sizes'); b.classList.remove('need'); void b.offsetWidth; b.classList.add('need'); toast('Please select a size', 'err'); return true; };
   $('#addBtn').addEventListener('click', () => { if (needSize()) return; Cart.add(p.id, size, qty); toast(p.name + ' (' + size + ') added to cart'); Cart.open(); });
-  $('#waBtn').addEventListener('click', async () => {
-    if (needSize()) return;
-    const name = await askName(); if (!name) return;
-    openWhatsApp('Hello ODG JERSEYS! 👋 I’d like to order:\n\n*Name:* ' + name + '\n\n*Jersey:* ' + p.name + '\n*Size:* ' + size + '\n*Quantity:* ' + qty + '\n*Price:* ' + naira(p.price) + ' each\n*Total:* ' + naira(p.price * qty) + '\n\nPlease confirm availability, delivery and payment details. Thank you!');
-  });
+  $('#waBtn').addEventListener('click', () => { if (needSize()) return; ODG.orderOne(p, size, qty); });
 
   /* SEO */
   const first = imgs[0];

@@ -7,6 +7,7 @@
   const P = params();
   f.q = P.q || ''; f.cat = P.category || ''; f.team = P.team || ''; f.isNew = P.new === '1'; f.best = P.best === '1';
   if (P.sort) f.sort = P.sort;
+  if (P.filters === '1') { $('#filters').classList.add('open'); $('#filterBtn').setAttribute('aria-expanded', 'true'); }
   if (location.hash === '#search') setTimeout(() => $('#q').focus(), 100);
 
   /* build controls from live data */

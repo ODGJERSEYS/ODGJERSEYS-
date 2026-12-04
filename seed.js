@@ -16,9 +16,10 @@
     email: '',
     announcement_enabled: true,
     announcement_text: 'Every order comes with a VIP card: 10% off your next purchase.',
+    hero_eyebrow: 'New Season \u2022 2026',
     hero_headline: 'YOUR NEXT JERSEY STARTS HERE.',
-    hero_subtext: 'Premium football jerseys. Affordable prices. Your identity, your style.',
-    hero_cta: 'Shop Now',
+    hero_subtext: 'Your plug for premium and affordable jerseys.',
+    hero_cta: 'Explore Collection',
     hero_image: '',
     promo_enabled: true,
     promo_title: 'Retro Season Is On',
@@ -93,9 +94,9 @@
   });
 
   const testimonials = [
-    { id: 'demo-t1', customer_name: 'Sample Customer 1', handle: '@your_customer', quote: 'Sample review: the jersey looks premium and fits perfectly. Replace this with a real customer review in Admin → Testimonials.', rating: 5, sort_order: 1 },
-    { id: 'demo-t2', customer_name: 'Sample Customer 2', handle: '@your_customer', quote: 'Sample review: fast replies on WhatsApp and a smooth order. Replace this with a real customer review in Admin → Testimonials.', rating: 5, sort_order: 2 },
-    { id: 'demo-t3', customer_name: 'Sample Customer 3', handle: '@your_customer', quote: 'Sample review: great price for the quality. Replace this with a real customer review in Admin → Testimonials.', rating: 5, sort_order: 3 }
+    { id: 'demo-t1', customer_name: 'Sample Customer 1', handle: '@your_customer', quote: 'Sample review: the jersey looks premium and fits perfectly. Replace this with a real customer review in Admin → Testimonials.', rating: 5, sort_order: 1, image_url: '' },
+    { id: 'demo-t2', customer_name: 'Sample Customer 2', handle: '@your_customer', quote: 'Sample review: fast replies on WhatsApp and a smooth order. Replace this with a real customer review in Admin → Testimonials.', rating: 5, sort_order: 2, image_url: '' },
+    { id: 'demo-t3', customer_name: 'Sample Customer 3', handle: '@your_customer', quote: 'Sample review: great price for the quality. Replace this with a real customer review in Admin → Testimonials.', rating: 5, sort_order: 3, image_url: '' }
   ];
 
   window.ODG_SEED = { slugify, DEFAULT_SETTINGS, categories, teams, products, testimonials };

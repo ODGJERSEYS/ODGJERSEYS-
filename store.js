@@ -226,6 +226,8 @@
     /* ---- testimonials ---- */
     async saveTestimonial(t) {
       const row = { customer_name: t.customer_name, handle: t.handle || '', quote: t.quote, rating: Math.min(5, Math.max(1, Number(t.rating) || 5)), sort_order: Number(t.sort_order) || 0 };
+      // only send image_url when used, so older databases without the column keep working
+      if (t.image_url) row.image_url = t.image_url; else if ('image_url' in t) row.image_url = '';
       if (mode === 'demo') {
         const d = demoDb(); const i = t.id ? d.testimonials.findIndex((x) => x.id === t.id) : -1;
         if (i >= 0) d.testimonials[i] = { ...d.testimonials[i], ...row }; else d.testimonials.push({ id: uuid(), ...row });

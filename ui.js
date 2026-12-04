@@ -29,78 +29,12 @@
     return out;
   }
 
-  /* ------------------------------------------------------------------ placeholder jersey art */
-  const KITS = {
-    'Arsenal': ['#d71920', '#ffffff', 'sleeves'], 'Chelsea': ['#034694', '#ffffff', 'solid'],
-    'Manchester United': ['#da291c', '#111111', 'solid'], 'Manchester City': ['#6cabdd', '#ffffff', 'solid'],
-    'Liverpool': ['#c8102e', '#f6eb61', 'solid'], 'Barcelona': ['#a50044', '#004d98', 'stripes'],
-    'Real Madrid': ['#f2f2f2', '#c9b16a', 'solid'], 'PSG': ['#0a2a5c', '#da291c', 'sash'],
-    'Bayern Munich': ['#dc052d', '#ffffff', 'solid'], 'Juventus': ['#f2f2f2', '#111111', 'stripes'],
-    'AC Milan': ['#c8102e', '#111111', 'stripes'], 'Inter Milan': ['#0068a8', '#111111', 'stripes'],
-    'Nigeria': ['#0b8a3c', '#e8fbef', 'sleeves'], 'Ghana': ['#f5d000', '#ce1126', 'solid'],
-    'Senegal': ['#f2f2f2', '#00853f', 'sleeves'], 'Brazil': ['#f9dd16', '#009c3b', 'sleeves'],
-    'Argentina': ['#75aadb', '#ffffff', 'stripes'], 'France': ['#0a2a6b', '#ffffff', 'solid'],
-    'England': ['#f2f2f2', '#1b2a5e', 'solid'], 'Germany': ['#f2f2f2', '#111111', 'solid'],
-    'Portugal': ['#a50f2d', '#0b6b3a', 'solid'], 'Spain': ['#c60b1e', '#f1bf00', 'solid'],
-    'Netherlands': ['#f36c21', '#111111', 'solid'], 'Italy': ['#0b5db3', '#ffffff', 'solid']
-  };
-  function kitFor(p) {
-    const name = (p.name || '').toLowerCase();
-    let k = KITS[p.team];
-    if (!k) { const h = hash(p.team || p.name || 'odg') % 360; k = ['hsl(' + h + ',55%,38%)', '#f2f2f2', 'solid']; }
-    let [main, sec, pat] = k;
-    let retro = p.category === 'retro';
-    if (p.category === 'training' || /training|pre-match/.test(name)) return { main: '#17191a', sec: main, pat: 'trim', retro: false };
-    if (/\baway\b/.test(name)) { [main, sec] = [sec, main]; if (pat === 'sleeves') pat = 'solid'; }
-    if (/\bthird\b/.test(name)) { main = '#141a2e'; sec = '#00C853'; pat = 'sash'; }
-    if (retro && pat === 'solid') pat = 'hoops';
-    return { main, sec, pat, retro };
-  }
-  const lum = (c) => {
-    const m = /^#?([0-9a-f]{6})$/i.exec(c);
-    if (!m) return 0.2;
-    const n = parseInt(m[1], 16); return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
-  };
-  function jerseySVG(o) {
-    const { main, sec, pat, retro } = o;
-    const P = 'M110 30 L72 42 L26 82 L54 116 L84 98 L84 266 Q84 276 94 276 L206 276 Q216 276 216 266 L216 98 L246 116 L274 82 L228 42 L190 30 Q150 70 110 30 Z';
-    let fill = '';
-    if (pat === 'stripes') for (let i = 0; i < 7; i += 2) fill += '<rect x="' + (26 + i * 35.43) + '" y="20" width="35.43" height="270" fill="' + sec + '"/>';
-    if (pat === 'hoops') for (let i = 1; i < 8; i += 2) fill += '<rect x="20" y="' + (30 + i * 32) + '" width="260" height="16" fill="' + sec + '"/>';
-    if (pat === 'sleeves') fill += '<rect x="0" y="20" width="84" height="270" fill="' + sec + '"/><rect x="216" y="20" width="90" height="270" fill="' + sec + '"/>';
-    if (pat === 'sash') fill += '<polygon points="84,150 84,200 216,120 216,70" fill="' + sec + '"/>';
-    if (pat === 'trim') fill += '<rect x="0" y="20" width="84" height="270" fill="' + sec + '" opacity=".9"/><rect x="216" y="20" width="90" height="270" fill="' + sec + '" opacity=".9"/><rect x="84" y="236" width="132" height="10" fill="' + sec + '"/>';
-    const inkColor = lum(main) > 0.6 ? '#111' : '#fff';
-    const collar = retro
-      ? '<path d="M110 30 L150 62 L190 30 L180 26 L150 48 L120 26 Z" fill="' + sec + '"/><path d="M150 62 L150 100" stroke="' + sec + '" stroke-width="3"/>'
-      : '<path d="M110 30 Q150 70 190 30" fill="none" stroke="' + sec + '" stroke-width="7" stroke-linecap="round"/><path d="M110 30 Q150 70 190 30 Q150 52 110 30Z" fill="rgba(0,0,0,.28)"/>';
-    let body = '';
-    if (o.view === 'back') {
-      body = '<text x="150" y="124" text-anchor="middle" font-family="Impact,\'Arial Narrow\',sans-serif" font-size="22" letter-spacing="4" fill="' + inkColor + '" opacity=".92">' + esc(o.name || 'ODG') + '</text>' +
-        '<text x="150" y="214" text-anchor="middle" font-family="Impact,\'Arial Narrow\',sans-serif" font-size="96" fill="' + inkColor + '">' + esc(o.num) + '</text>';
-    } else {
-      body = '<circle cx="192" cy="82" r="8" fill="' + (lum(main) > 0.6 ? sec : '#fff') + '" opacity=".95"/>' +
-        '<text x="120" y="86" text-anchor="middle" font-family="Impact,\'Arial Narrow\',sans-serif" font-size="9" letter-spacing="2" fill="' + inkColor + '" opacity=".7">ODG</text>';
-    }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 375">' +
-      '<defs><radialGradient id="g" cx="50%" cy="46%" r="62%"><stop offset="0" stop-color="#00C853" stop-opacity=".22"/><stop offset="1" stop-color="#121212" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>' +
-      '<clipPath id="c"><path d="' + P + '"/></clipPath></defs>' +
-      '<rect width="300" height="375" fill="#121212"/><rect width="300" height="375" fill="url(#g)"/>' +
-      '<circle cx="150" cy="190" r="120" fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="2"/>' +
-      '<g transform="translate(0,34)"><ellipse cx="150" cy="292" rx="96" ry="9" fill="#000" opacity=".5"/>' +
-      '<path d="' + P + '" fill="' + main + '"/><g clip-path="url(#c)">' + fill + '<rect x="20" y="20" width="266" height="270" fill="url(#s)"/>' +
-      (retro ? '<rect x="20" y="20" width="266" height="270" fill="#7a5c2e" opacity=".10"/>' : '') + '</g>' +
-      '<path d="' + P + '" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>' + collar + body + '</g></svg>';
-  }
+  /* ------------------------------------------------------------------ placeholder (shown until a real photo is uploaded) */
   const svgUrl = (svg) => 'data:image/svg+xml;charset=utf-8,' + enc(svg);
-  function jerseyArt(p, view) {
-    const k = kitFor(p);
-    return svgUrl(jerseySVG({ ...k, view: view || 'front', num: [7, 9, 10, 11, 8, 4][hash(p.name || '') % 6], name: 'ODG' }));
-  }
+  const WATERMARK = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 375"><defs><radialGradient id="g" cx="50%" cy="48%" r="60%"><stop offset="0" stop-color="#22d566" stop-opacity=".2"/><stop offset="1" stop-color="#070d09" stop-opacity="0"/></radialGradient></defs><rect width="300" height="375" fill="#070d09"/><rect width="300" height="375" fill="url(#g)"/><text x="150" y="176" text-anchor="middle" font-family="Verdana,Arial Black,sans-serif" font-weight="700" font-size="34" letter-spacing="6" fill="#fff" fill-opacity=".13">ODG</text><text x="150" y="214" text-anchor="middle" font-family="Verdana,Arial Black,sans-serif" font-weight="700" font-size="34" letter-spacing="6" fill="#fff" fill-opacity=".13">JERSEYS</text></svg>');
   function productImages(p) {
     const real = (p.images || []).map(imgUrl).filter(Boolean);
-    return real.length ? real : [jerseyArt(p, 'front'), jerseyArt(p, 'back')];
+    return real.length ? real : [WATERMARK];
   }
 
   /* ------------------------------------------------------------------ toasts & modals */
@@ -159,8 +93,8 @@
   function openWhatsApp(text) {
     if (!waNumber()) { toast('The store WhatsApp number has not been set yet.', 'err'); return false; }
     const url = waLink(text);
-    const w = window.open(url, '_blank', 'noopener');
-    if (!w) location.href = url;
+    const w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch (e) { /* ignore */ } } else location.href = url; // popup blocked: continue in this tab
     return true;
   }
 
@@ -204,7 +138,7 @@
     render() {
       const countEl = $('#cartCount');
       const t = this.totals();
-      if (countEl) { countEl.textContent = t.count; countEl.hidden = t.count === 0; }
+      if (countEl) { countEl.textContent = t.count; }
       const body = $('#drawerBody'); if (!body) return;
       const ls = this.lines();
       $('#drawerTitle').textContent = 'Your Cart' + (t.count ? ' (' + t.count + ')' : '');
@@ -223,6 +157,7 @@
           '<div class="qty" role="group" aria-label="Quantity"><button data-act="dec" data-key="' + esc(l.key) + '" aria-label="Decrease quantity">−</button><span>' + l.qty + '</span><button data-act="inc" data-key="' + esc(l.key) + '" aria-label="Increase quantity">+</button></div></div>' + note + '</div>' +
           '<div class="cl-side"><span class="price">' + naira(p.price * l.qty) + '</span>' + (l.qty > 1 ? '<span class="muted sm">' + naira(p.price) + ' each</span>' : '') + '<button class="link" data-act="rm" data-key="' + esc(l.key) + '">Remove</button></div></div>';
       }).join('');
+      $('#bonusText').textContent = 'Your package will contain a VIP Thank You Card with a QR code for ' + (Number(state.data.settings.vip_discount) || 10) + '% OFF your next purchase.';
       $('#sumSub').textContent = naira(t.subtotal);
       $('#sumTotal').textContent = naira(t.subtotal);
       $('#checkoutBtn').disabled = t.valid.length === 0;
@@ -234,10 +169,11 @@
     const d = document.createElement('aside'); d.id = 'drawer'; d.className = 'drawer'; d.setAttribute('aria-hidden', 'true'); d.setAttribute('aria-label', 'Shopping cart');
     d.innerHTML = '<div class="drawer-head"><h2 id="drawerTitle">Your Cart</h2><button class="icon-btn" id="drawerClose" aria-label="Close cart">' + ICONS.x + '</button></div>' +
       '<div class="drawer-body" id="drawerBody"></div>' +
-      '<form class="drawer-foot" id="drawerFoot" hidden><div class="sum"><span>Subtotal</span><span id="sumSub"></span></div><div class="sum total"><span>Total</span><span id="sumTotal" class="price"></span></div>' +
-      '<p class="muted sm">Delivery is confirmed with you on WhatsApp. No payment is taken on this website.</p>' +
+      '<form class="drawer-foot" id="drawerFoot" hidden><div class="bonus"><b>\uD83C\uDF81 Bonus Included</b><p id="bonusText"></p></div>' +
+      '<div class="sum"><span>Subtotal</span><span id="sumSub"></span></div><div class="sum total"><span>Total</span><span id="sumTotal" class="price"></span></div>' +
       '<label class="field"><span>Your name</span><input id="coName" required maxlength="60" autocomplete="name" placeholder="e.g. Tunde Adeyemi"></label>' +
-      '<button class="btn btn-lg btn-block" id="checkoutBtn" type="submit">' + ICONS.wa + ' Checkout on WhatsApp</button>' +
+      '<button class="btn btn-wa btn-lg btn-block" id="checkoutBtn" type="submit"><span>Order via WhatsApp</span><span aria-hidden="true">\u2197</span></button>' +
+      '<p class="muted sm">You\u2019ll be redirected to WhatsApp with your order details. Delivery and payment are confirmed with you in the chat. No payment is taken on this website.</p>' +
       '<button class="link center" type="button" id="clearCart">Clear cart</button></form>';
     document.body.append(back, d);
     $('#coName').value = store.get('odg_name', '');
@@ -285,9 +221,8 @@
     h.innerHTML = '<div class="announce" id="announce" hidden></div><div class="bar container">' +
       '<a class="logo" href="index.html" aria-label="ODG JERSEYS home"><span class="logo-mark">ODG</span><span class="logo-word">JERSEYS</span></a>' +
       '<nav class="nav" id="nav" aria-label="Main">' + link('index.html', 'Home', 'home') + link('shop.html', 'Shop', 'shop') + link('about.html', 'About', 'about') + link('contact.html', 'Contact', 'contact') + '</nav>' +
-      '<div class="bar-actions"><a class="icon-btn" href="shop.html#search" aria-label="Search jerseys">' + ICONS.search + '</a>' +
-      '<button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">' + ICONS.bag + '<span class="cart-count" id="cartCount" hidden>0</span></button>' +
-      '<button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">' + ICONS.menu + '</button></div></div>';
+      '<div class="bar-actions"><button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">' + ICONS.menu + '</button>' +
+      '<button class="cart-pill" id="cartBtn" aria-label="Open cart">Cart <span class="cart-count" id="cartCount">0</span></button></div></div>';
     document.body.prepend(h);
     $('#cartBtn').addEventListener('click', () => Cart.open());
     $('#menuBtn').addEventListener('click', (e) => {
@@ -321,37 +256,45 @@
     }
   }
 
-  /* ------------------------------------------------------------------ product card */
+  /* ------------------------------------------------------------------ product card + size picker */
+  const catShort = (slug) => catName(slug).replace(/\s*jerseys?$/i, '');
   function cardHTML(p) {
-    const sizes = (p.sizes || []).map((s) => '<button type="button" class="chip" data-size="' + esc(s) + '"' + (p.sold_out ? ' disabled' : '') + ' aria-pressed="false">' + esc(s) + '</button>').join('');
-    const badges = (p.sold_out ? '<span class="badge out">Sold Out</span>' : '') + (!p.sold_out && p.is_new ? '<span class="badge new">New Arrival</span>' : '') + (!p.sold_out && p.is_best_seller ? '<span class="badge best">Best Seller</span>' : '');
+    const vip = Number(state.data.settings.vip_discount) || 10;
+    let tags = p.sold_out ? [] : [p.is_new && 'New', p.is_best_seller && 'Best Seller'].filter(Boolean);
+    if (!p.sold_out && !tags.length) tags = [catShort(p.category)];
+    const badges = (p.sold_out ? '<span class="badge out">Sold Out</span>' : '') + tags.map((t) => '<span class="badge">' + esc(t) + '</span>').join('');
     return '<article class="card' + (p.sold_out ? ' is-out' : '') + '" data-id="' + esc(p.id) + '">' +
       '<a class="card-img" href="' + productUrl(p) + '" aria-label="' + esc(p.name) + '"><img src="' + esc(productImages(p)[0]) + '" alt="' + esc(p.name) + ' jersey" width="480" height="600" loading="lazy" decoding="async"><div class="badges">' + badges + '</div></a>' +
-      '<div class="card-body"><p class="card-meta">' + esc(catName(p.category)) + (p.team ? ' · ' + esc(p.team) : '') + '</p>' +
+      '<div class="card-body"><p class="card-cat">' + esc(catName(p.category)) + '</p>' +
       '<h3 class="card-name"><a href="' + productUrl(p) + '">' + esc(p.name) + '</a></h3>' +
-      '<div class="chips" role="group" aria-label="Select size">' + sizes + '</div>' +
-      '<div class="card-foot"><span class="price">' + naira(p.price) + '</span><button class="btn btn-sm" data-add' + (p.sold_out ? ' disabled' : '') + '>' + (p.sold_out ? 'Sold Out' : 'Add to Cart') + '</button></div></div></article>';
+      '<ul class="perks"><li>\u2705 Premium Quality</li><li>\u2705 Nationwide Delivery</li><li>\u2705 Free VIP Discount Card Included</li></ul>' +
+      '<p class="vip-line">Get ' + vip + '% OFF your next order when you scan the card inside your package.</p>' +
+      '<div class="card-foot"><span class="price">' + naira(p.price) + '</span><button class="plus" data-add aria-label="Choose a size for ' + esc(p.name) + '"' + (p.sold_out ? ' disabled' : '') + '>+</button></div></div></article>';
+  }
+  function orderOne(p, size, qty) {
+    return askName().then((name) => {
+      if (!name) return false;
+      return openWhatsApp('Hello ODG JERSEYS! \uD83D\uDC4B I\u2019d like to order:\n\n*Name:* ' + name + '\n\n*Jersey:* ' + p.name + '\n*Size:* ' + size + '\n*Quantity:* ' + qty + '\n*Price:* ' + naira(p.price) + ' each\n*Total:* ' + naira(p.price * qty) + '\n\nPlease confirm availability, delivery and payment details. Thank you!');
+    });
+  }
+  function openSizePicker(p) {
+    let size = '';
+    const m = modal('<button class="modal-x" data-close aria-label="Close">' + ICONS.x + '</button><div class="sizepick"><p class="sp-eyebrow">Select your size</p><h3>' + esc(p.name) + '</h3><p class="price">' + naira(p.price) + '</p>' +
+      '<div class="sizes" id="spSizes" role="radiogroup" aria-label="Size">' + (p.sizes || []).map((s) => '<button type="button" class="size" role="radio" aria-checked="false" data-s="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>' +
+      '<button class="btn btn-wa btn-lg btn-block" id="spWa"><span>Order this jersey on WhatsApp</span><span aria-hidden="true">\u2197</span></button>' +
+      '<button class="btn btn-ghost btn-block" id="spAdd" style="justify-content:center">Add to cart</button></div>', { label: 'Select your size' });
+    const need = () => { if (size) return false; const b = m.$('#spSizes'); b.classList.remove('need'); void b.offsetWidth; b.classList.add('need'); toast('Pick a size first', 'err'); return true; };
+    m.$('#spSizes').addEventListener('click', (e) => {
+      const b = e.target.closest('.size'); if (!b) return; size = b.dataset.s;
+      m.$$('.size').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
+    });
+    m.$('#spAdd').addEventListener('click', () => { if (need()) return; Cart.add(p.id, size, 1); toast(p.name + ' (' + size + ') added to cart'); m.close(); });
+    m.$('#spWa').addEventListener('click', () => { if (need()) return; const sz = size; m.close(); orderOne(p, sz, 1); });
   }
   function bindCards(root) {
     root.addEventListener('click', (e) => {
       const card = e.target.closest('.card'); if (!card) return;
-      const chip = e.target.closest('.chip');
-      if (chip && !chip.disabled) {
-        $$('.chip', card).forEach((c) => { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
-        chip.classList.add('on'); chip.setAttribute('aria-pressed', 'true'); card.querySelector('.chips').classList.remove('need');
-        return;
-      }
-      if (e.target.closest('[data-add]')) {
-        const p = state.byId[card.dataset.id]; if (!p || p.sold_out) return;
-        const on = card.querySelector('.chip.on');
-        if (!on) {
-          const box = card.querySelector('.chips'); box.classList.remove('need'); void box.offsetWidth; box.classList.add('need');
-          toast('Pick a size first', 'err'); return;
-        }
-        Cart.add(p.id, on.dataset.size, 1);
-        toast(p.name + ' (' + on.dataset.size + ') added to cart');
-        const btn = e.target.closest('[data-add]'); btn.textContent = 'Added ✓'; setTimeout(() => { btn.textContent = 'Add to Cart'; }, 1200);
-      }
+      if (e.target.closest('[data-add]')) { const p = state.byId[card.dataset.id]; if (p && !p.sold_out) openSizePicker(p); }
     });
   }
   const skeletons = (n) => Array.from({ length: n }, () => '<div class="card sk"><div class="card-img"></div><div class="card-body"><i></i><i></i><i></i></div></div>').join('');
@@ -397,7 +340,7 @@
   window.ODG = {
     trustHTML,
     $, $$, esc, naira, safeUrl, imgUrl, enc, hash, store, params, toast, modal, confirm: confirmDialog, askName,
-    jerseyArt, jerseySVG, kitFor, svgUrl, productImages, productUrl, catName, cardHTML, bindCards, skeletons,
+    svgUrl, WATERMARK, orderOne, openSizePicker, productImages, productUrl, catName, cardHTML, bindCards, skeletons,
     Cart, boot, state, openWhatsApp, waLink, waNumber, setMeta, ICONS
   };
 })();

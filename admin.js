@@ -52,6 +52,8 @@
   /* ------------------------------------------------------------ generic form modal */
   function formModal({ title, fields, values, submit, onSubmit }) {
     values = values || {};
+    const imgState = {};
+    fields.filter((f) => f.type === 'image').forEach((f) => { imgState[f.name] = values[f.name] || ''; });
     const input = (f) => {
       const v = values[f.name] == null ? '' : values[f.name];
       const id = 'f_' + f.name;
@@ -59,10 +61,28 @@
       if (f.type === 'select') return '<select id="' + id + '">' + f.options.map((o) => '<option value="' + esc(o.value) + '"' + (String(o.value) === String(v) ? ' selected' : '') + '>' + esc(o.label) + '</option>').join('') + '</select>';
       return '<input id="' + id + '" type="' + (f.type || 'text') + '" ' + (f.required ? 'required' : '') + ' value="' + esc(v) + '" ' + (f.min != null ? 'min="' + f.min + '" max="' + f.max + '"' : 'maxlength="' + (f.max || 120) + '"') + (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '') + '>';
     };
-    const m = modal('<h3>' + esc(title) + '</h3><form id="gf" class="form-grid">' + fields.map((f) => '<label class="field"><span>' + esc(f.label) + '</span>' + input(f) + (f.help ? '<span class="hint">' + esc(f.help) + '</span>' : '') + '</label>').join('') +
+    const m = modal('<h3>' + esc(title) + '</h3><form id="gf" class="form-grid">' + fields.map((f) => f.type === 'image'
+      ? '<div class="field"><span>' + esc(f.label) + '</span><div class="imgs" id="im_' + f.name + '"></div>' + (f.help ? '<span class="hint">' + esc(f.help) + '</span>' : '') + '</div>'
+      : '<label class="field"><span>' + esc(f.label) + '</span>' + input(f) + (f.help ? '<span class="hint">' + esc(f.help) + '</span>' : '') + '</label>').join('') +
       '<p class="err-msg full" id="ge" role="alert"></p><div class="modal-actions full"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn" id="gs">' + esc(submit || 'Save') + '</button></div></form>', { label: title });
+    let busy = 0;
+    const drawImg = (f) => {
+      const box = m.$('#im_' + f.name), u = imgState[f.name];
+      box.innerHTML = (u ? '<div class="im"><img src="' + esc(u) + '" alt=""><button type="button" class="x" data-rm aria-label="Remove photo">' + ICONS.x.replace(/width="22" height="22"/, 'width="14" height="14"') + '</button></div>' : '') +
+        (busy ? '<div class="im busy"></div>' : '') + (!u && !busy ? '<label class="up"><input type="file" accept="image/jpeg,image/png,image/webp" hidden>+ Add photo</label>' : '');
+      const inp = box.querySelector('input[type=file]');
+      if (inp) inp.addEventListener('change', async () => {
+        if (!inp.files[0]) return; busy = 1; drawImg(f);
+        try { imgState[f.name] = await Store.uploadImage(inp.files[0], { max: 1200 }); } catch (err) { m.$('#ge').textContent = err.message; }
+        busy = 0; drawImg(f);
+      });
+      const rm = box.querySelector('[data-rm]'); if (rm) rm.addEventListener('click', () => { imgState[f.name] = ''; drawImg(f); });
+    };
+    fields.filter((f) => f.type === 'image').forEach(drawImg);
     m.$('#gf').addEventListener('submit', async (e) => {
-      e.preventDefault(); const out = {}; fields.forEach((f) => { out[f.name] = m.$('#f_' + f.name).value.trim(); });
+      e.preventDefault();
+      if (busy) { m.$('#ge').textContent = 'Please wait for the photo to finish uploading.'; return; }
+      const out = {}; fields.forEach((f) => { out[f.name] = f.type === 'image' ? imgState[f.name] : m.$('#f_' + f.name).value.trim(); });
       const b = m.$('#gs'); b.disabled = true;
       try { await onSubmit(out); m.close(); await reload(); } catch (err) { m.$('#ge').textContent = err.message || String(err); b.disabled = false; }
     });
@@ -163,13 +183,13 @@
 
   /* ------------------------------------------------------------ testimonials */
   function viewTestimonials() {
-    const fields = [{ name: 'customer_name', label: 'Customer name', required: true, max: 60 }, { name: 'handle', label: 'Handle (optional)', max: 40, placeholder: '@username' }, { name: 'quote', label: 'Testimonial', type: 'textarea', required: true, max: 400 }, { name: 'rating', label: 'Rating (1 to 5)', type: 'number', min: 1, max: 5 }, { name: 'sort_order', label: 'Display order', type: 'number', min: 0, max: 99 }];
+    const fields = [{ name: 'customer_name', label: 'Customer name', required: true, max: 60 }, { name: 'handle', label: 'Handle (optional)', max: 40, placeholder: '@username' }, { name: 'quote', label: 'Testimonial', type: 'textarea', required: true, max: 400 }, { name: 'image_url', label: 'Customer photo (optional)', type: 'image', help: 'Shown on the homepage Customer Spotlight. Use a photo you have permission to share.' }, { name: 'rating', label: 'Rating (1 to 5)', type: 'number', min: 1, max: 5 }, { name: 'sort_order', label: 'Display order', type: 'number', min: 0, max: 99 }];
     $('#panel').innerHTML = '<div class="adm-bar"><h2>Testimonials</h2><button class="btn" id="add">+ Add testimonial</button></div><p class="muted sm">Only publish real feedback from real customers.</p><div class="rows">' +
       data.testimonials.map((t) => '<div class="arow simple"><div><div class="t">' + esc(t.customer_name) + ' <span class="s">' + esc(t.handle || '') + ' · ' + t.rating + '/5</span></div><div class="s">' + esc(t.quote) + '</div></div><div class="acts" style="border:0;padding:0"><button class="btn btn-ghost btn-xs" data-e="' + esc(t.id) + '">Edit</button><button class="btn btn-ghost btn-xs" data-d="' + esc(t.id) + '" style="color:var(--danger)">Delete</button></div></div>').join('') + '</div>';
-    $('#add').addEventListener('click', () => formModal({ title: 'Add testimonial', fields, values: { rating: 5, sort_order: data.testimonials.length + 1 }, onSubmit: async (v) => { await Store.saveTestimonial(v); toast('Added'); } }));
+    $('#add').addEventListener('click', () => formModal({ title: 'Add testimonial', fields, values: { rating: 5, sort_order: data.testimonials.length + 1 }, onSubmit: async (v) => { if (!v.image_url) delete v.image_url; await Store.saveTestimonial(v); toast('Added'); } }));
     $('#panel').addEventListener('click', async (e) => {
       const ed = e.target.closest('[data-e]'), dl = e.target.closest('[data-d]');
-      if (ed) { const t = data.testimonials.find((x) => x.id === ed.dataset.e); formModal({ title: 'Edit testimonial', fields, values: t, onSubmit: async (v) => { await Store.saveTestimonial({ ...v, id: t.id }); toast('Saved'); } }); }
+      if (ed) { const t = data.testimonials.find((x) => x.id === ed.dataset.e); formModal({ title: 'Edit testimonial', fields, values: t, onSubmit: async (v) => { if (!v.image_url && !t.image_url) delete v.image_url; await Store.saveTestimonial({ ...v, id: t.id }); toast('Saved'); } }); }
       if (dl && await confirmDlg('Delete testimonial?', 'It will disappear from the homepage.')) { if (await guard(() => Store.deleteTestimonial(dl.dataset.d), 'Deleted')) reload(); }
     });
   }
@@ -184,11 +204,11 @@
     const s = data.settings; let heroImg = s.hero_image || '';
     settingsForm('<div class="adm-bar"><h2>Banners &amp; Promos</h2></div><form id="sf" class="rows">' +
       '<div class="section-box"><h3>Announcement bar</h3><label class="switch"><input type="checkbox" id="an_on"' + (s.announcement_enabled ? ' checked' : '') + '> Show announcement bar</label>' + fld('an_t', 'Text', s.announcement_text, 'maxlength="140"') + '</div>' +
-      '<div class="section-box"><h3>Homepage hero</h3>' + fld('h_h', 'Headline', s.hero_headline, 'maxlength="80"') + fld('h_s', 'Supporting text', s.hero_subtext, 'maxlength="160"') + fld('h_c', 'Button label', s.hero_cta, 'maxlength="24"') +
+      '<div class="section-box"><h3>Homepage hero</h3>' + fld('h_e', 'Small line above headline', s.hero_eyebrow, 'maxlength="40"') + fld('h_h', 'Headline', s.hero_headline, 'maxlength="80"') + fld('h_s', 'Supporting text', s.hero_subtext, 'maxlength="160"') + fld('h_c', 'Button label', s.hero_cta, 'maxlength="24"') +
       '<div class="field"><span>Background image (optional)</span><div class="hero-prev" id="hp"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn btn-ghost btn-xs" style="cursor:pointer">Upload image<input type="file" id="hf" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn btn-ghost btn-xs" id="hr">Remove image</button></div><span class="hint">Use a wide, high-quality photo. Dark photos work best with the white headline.</span></div></div>' +
       '<div class="section-box"><h3>Promotion banner</h3><label class="switch"><input type="checkbox" id="pr_on"' + (s.promo_enabled ? ' checked' : '') + '> Show promotion banner</label>' + fld('pr_t', 'Title', s.promo_title, 'maxlength="60"') + fld('pr_x', 'Text', s.promo_text, 'maxlength="160"') + fld('pr_b', 'Button label', s.promo_button, 'maxlength="24"') + fld('pr_l', 'Button link', s.promo_link, 'maxlength="300" placeholder="shop.html?category=retro"') + '</div>' +
       '<button class="btn btn-lg" id="ss">Save banners</button></form>', async () => {
-      await Store.saveSettings({ announcement_enabled: $('#an_on').checked, announcement_text: $('#an_t').value.trim(), hero_headline: $('#h_h').value.trim(), hero_subtext: $('#h_s').value.trim(), hero_cta: $('#h_c').value.trim(), hero_image: heroImg, promo_enabled: $('#pr_on').checked, promo_title: $('#pr_t').value.trim(), promo_text: $('#pr_x').value.trim(), promo_button: $('#pr_b').value.trim(), promo_link: $('#pr_l').value.trim() });
+      await Store.saveSettings({ announcement_enabled: $('#an_on').checked, announcement_text: $('#an_t').value.trim(), hero_eyebrow: $('#h_e').value.trim(), hero_headline: $('#h_h').value.trim(), hero_subtext: $('#h_s').value.trim(), hero_cta: $('#h_c').value.trim(), hero_image: heroImg, promo_enabled: $('#pr_on').checked, promo_title: $('#pr_t').value.trim(), promo_text: $('#pr_x').value.trim(), promo_button: $('#pr_b').value.trim(), promo_link: $('#pr_l').value.trim() });
     });
     const paint = () => { $('#hp').style.backgroundImage = imgUrl(heroImg) ? 'url("' + heroImg.replace(/"/g, '%22') + '")' : 'none'; $('#hp').textContent = imgUrl(heroImg) ? '' : ' Using the default ODG artwork'; $('#hp').style.cssText += ';display:grid;place-items:center;color:#777;font-size:.85rem'; };
     paint();
