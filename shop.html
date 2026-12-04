@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop Football Jerseys | ODG JERSEYS</title>
+<meta name="description" content="Browse current, retro, national team and training football jerseys. Filter by club, country, price, new arrivals and best sellers.">
+<meta name="theme-color" content="#050505">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ODG JERSEYS">
+<meta property="og:title" content="Shop Football Jerseys | ODG JERSEYS"><meta property="og:description" content="Browse current, retro, national team and training football jerseys. Filter by club, country, price, new arrivals and best sellers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300C853'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial Black,Impact,sans-serif' font-size='14' fill='%23031a0c'%3EODG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="shop">
+<main id="main">
+<div class="page-head"><div class="container"><h1>Shop <em>Jerseys</em></h1><p>Find the one that feels right on you.</p></div></div>
+<div class="tools"><div class="container">
+  <div class="tools-row">
+    <label class="search"><span class="sr">Search jerseys</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="q" type="search" placeholder="Search club, country or jersey" autocomplete="off"></label>
+    <button class="btn btn-ghost filter-btn" id="filterBtn" aria-expanded="false" aria-controls="filters">Filters</button>
+  </div>
+  <div class="pills" id="catPills" role="group" aria-label="Category"></div>
+  <div class="filters" id="filters">
+    <label class="f wide">Club or country<select id="team"></select></label>
+    <div class="f"><span>Price (&#8358;)</span><div class="price-pair"><input id="min" type="number" min="0" inputmode="numeric" placeholder="Min" aria-label="Minimum price"><input id="max" type="number" min="0" inputmode="numeric" placeholder="Max" aria-label="Maximum price"></div></div>
+    <label class="f">Sort by<select id="sort"><option value="new">Newest first</option><option value="best">Best sellers first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+    <div class="f"><span>Show only</span><div class="pills" style="padding:0;flex-wrap:wrap"><button class="pill" id="fNew" aria-pressed="false">New arrivals</button><button class="pill" id="fBest" aria-pressed="false">Best sellers</button></div></div>
+  </div>
+</div></div>
+<div class="container">
+  <div class="result-bar"><span id="count" aria-live="polite">Loading&hellip;</span><button id="reset" hidden>Clear all filters</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="loadmore"><button class="btn btn-ghost" id="more" hidden>Load more</button></div>
+</div>
+</main>
+<script src="config.js"></script>
+<script src="seed.js"></script>
+<script src="store.js"></script>
+<script src="ui.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>
