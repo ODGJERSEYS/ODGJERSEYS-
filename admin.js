@@ -120,7 +120,7 @@
       '<label class="field"><span>Category</span><select id="pc" required>' + data.categories.map((c) => '<option value="' + esc(c.slug) + '"' + (c.slug === p.category ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</select></label>' +
       '<label class="field full"><span>Club or country</span><select id="pt"><option value="">None</option><optgroup label="Clubs">' + clubs.map(to).join('') + '</optgroup><optgroup label="Countries">' + countries.map(to).join('') + '</optgroup></select></label>' +
       '<div class="field full"><span>Available sizes</span><div class="checks" id="psz">' + allSizes.map((s) => '<label><input type="checkbox" value="' + esc(s) + '"' + ((p.sizes || []).includes(s) ? ' checked' : '') + '> ' + esc(s) + '</label>').join('') + '</div></div>' +
-      '<label class="field full"><span>Description</span><textarea id="pd" maxlength="800">' + esc(p.description) + '</textarea></label>' +
+      '<label class="field full"><span>Description (shown small on the jersey card and product page)</span><textarea id="pd" maxlength="800">' + esc(p.description) + '</textarea></label>' +
       '<div class="field full"><span>Images (first image is the main photo)</span><div class="imgs" id="pim"></div><span class="hint">JPG, PNG or WebP. Photos are compressed automatically. If you add none, a placeholder is shown.</span></div>' +
       '<div class="checks full"><label><input type="checkbox" id="fs"' + (p.sold_out ? ' checked' : '') + '> Sold out</label><label><input type="checkbox" id="fb"' + (p.is_best_seller ? ' checked' : '') + '> Best seller</label><label><input type="checkbox" id="fn"' + (p.is_new ? ' checked' : '') + '> New arrival</label></div>' +
       '<p class="err-msg full" id="pe" role="alert"></p><div class="modal-actions full"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn" id="psv">' + (isNew ? 'Add jersey' : 'Save changes') + '</button></div></form>', { wide: true, label: 'Jersey editor' });
@@ -201,19 +201,29 @@
   }
   const fld = (id, label, v, extra) => '<label class="field"><span>' + label + '</span><input id="' + id + '" value="' + esc(v) + '" ' + (extra || '') + '></label>';
   function viewSite() {
-    const s = data.settings; let heroImg = s.hero_image || '';
+    const s = data.settings; let heroImg = s.hero_image || '', aboutImg = s.about_image || '', vipImg = s.vip_card_image || '';
     settingsForm('<div class="adm-bar"><h2>Banners &amp; Promos</h2></div><form id="sf" class="rows">' +
       '<div class="section-box"><h3>Announcement bar</h3><label class="switch"><input type="checkbox" id="an_on"' + (s.announcement_enabled ? ' checked' : '') + '> Show announcement bar</label>' + fld('an_t', 'Text', s.announcement_text, 'maxlength="140"') + '</div>' +
       '<div class="section-box"><h3>Homepage hero</h3>' + fld('h_e', 'Small line above headline', s.hero_eyebrow, 'maxlength="40"') + fld('h_h', 'Headline', s.hero_headline, 'maxlength="80"') + fld('h_s', 'Supporting text', s.hero_subtext, 'maxlength="160"') + fld('h_c', 'Button label', s.hero_cta, 'maxlength="24"') +
       '<div class="field"><span>Background image (optional)</span><div class="hero-prev" id="hp"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn btn-ghost btn-xs" style="cursor:pointer">Upload image<input type="file" id="hf" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn btn-ghost btn-xs" id="hr">Remove image</button></div><span class="hint">Use a wide, high-quality photo. Dark photos work best with the white headline.</span></div></div>' +
+      '<div class="section-box"><h3>About ODG picture</h3><div class="field"><div class="hero-prev" id="abp" style="max-width:260px;aspect-ratio:1/1"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn btn-ghost btn-xs" style="cursor:pointer">Upload image<input type="file" id="abf" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn btn-ghost btn-xs" id="abr">Remove image</button></div><span class="hint">Square photo shown under the About ODG text on the homepage.</span></div></div>' +
+      '<div class="section-box"><h3>VIP card photo</h3><div class="field"><div class="hero-prev" id="vcp" style="max-width:200px;aspect-ratio:3/4"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn btn-ghost btn-xs" style="cursor:pointer">Upload image<input type="file" id="vcf" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" class="btn btn-ghost btn-xs" id="vcr">Remove image</button></div><span class="hint">Standing (portrait) photo of your VIP thank-you card, shown in the VIP section.</span></div></div>' +
       '<div class="section-box"><h3>Promotion banner</h3><label class="switch"><input type="checkbox" id="pr_on"' + (s.promo_enabled ? ' checked' : '') + '> Show promotion banner</label>' + fld('pr_t', 'Title', s.promo_title, 'maxlength="60"') + fld('pr_x', 'Text', s.promo_text, 'maxlength="160"') + fld('pr_b', 'Button label', s.promo_button, 'maxlength="24"') + fld('pr_l', 'Button link', s.promo_link, 'maxlength="300" placeholder="shop.html?category=retro"') + '</div>' +
       '<button class="btn btn-lg" id="ss">Save banners</button></form>', async () => {
-      await Store.saveSettings({ announcement_enabled: $('#an_on').checked, announcement_text: $('#an_t').value.trim(), hero_eyebrow: $('#h_e').value.trim(), hero_headline: $('#h_h').value.trim(), hero_subtext: $('#h_s').value.trim(), hero_cta: $('#h_c').value.trim(), hero_image: heroImg, promo_enabled: $('#pr_on').checked, promo_title: $('#pr_t').value.trim(), promo_text: $('#pr_x').value.trim(), promo_button: $('#pr_b').value.trim(), promo_link: $('#pr_l').value.trim() });
+      await Store.saveSettings({ announcement_enabled: $('#an_on').checked, announcement_text: $('#an_t').value.trim(), hero_eyebrow: $('#h_e').value.trim(), hero_headline: $('#h_h').value.trim(), hero_subtext: $('#h_s').value.trim(), hero_cta: $('#h_c').value.trim(), hero_image: heroImg, about_image: aboutImg, vip_card_image: vipImg, promo_enabled: $('#pr_on').checked, promo_title: $('#pr_t').value.trim(), promo_text: $('#pr_x').value.trim(), promo_button: $('#pr_b').value.trim(), promo_link: $('#pr_l').value.trim() });
     });
     const paint = () => { $('#hp').style.backgroundImage = imgUrl(heroImg) ? 'url("' + heroImg.replace(/"/g, '%22') + '")' : 'none'; $('#hp').textContent = imgUrl(heroImg) ? '' : ' Using the default ODG artwork'; $('#hp').style.cssText += ';display:grid;place-items:center;color:#777;font-size:.85rem'; };
     paint();
     $('#hf').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; toast('Uploading…'); try { heroImg = await Store.uploadImage(f, { max: 1800, quality: 0.8 }); paint(); toast('Image ready. Press Save banners.'); } catch (err) { toast(err.message, 'err'); } });
     $('#hr').addEventListener('click', () => { heroImg = ''; paint(); });
+    const slot = (id, get, set) => {
+      const pv = () => { const u = imgUrl(get()); const el = $('#' + id + 'p'); el.style.backgroundImage = u ? 'url("' + u.replace(/"/g, '%22') + '")' : 'none'; el.style.display = 'grid'; el.style.placeItems = 'center'; el.style.color = '#777'; el.style.fontSize = '.85rem'; el.textContent = u ? '' : 'No picture yet'; };
+      pv();
+      $('#' + id + 'f').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; toast('Uploading…'); try { set(await Store.uploadImage(f, { max: 1200, quality: 0.82 })); pv(); toast('Image ready. Press Save banners.'); } catch (err) { toast(err.message, 'err'); } });
+      $('#' + id + 'r').addEventListener('click', () => { set(''); pv(); });
+    };
+    slot('ab', () => aboutImg, (v) => { aboutImg = v; });
+    slot('vc', () => vipImg, (v) => { vipImg = v; });
   }
 
   /* ------------------------------------------------------------ settings */

@@ -356,3 +356,79 @@ input[type=checkbox] { width: 20px; height: 20px; min-height: 0; accent-color: v
 .drawer-foot .bonus { padding: 10px 14px; } .drawer-foot .bonus p { font-size: .82rem; }
 .drawer-foot .muted.sm { font-size: .76rem; line-height: 1.4; }
 .spot-grid { scroll-padding-inline: 18px; }
+
+/* ================= Round 2: tighter header, compact cards, photo slots, neater size picker ================= */
+.logo { font-size: .98rem; letter-spacing: .1em; }
+.cart-pill { gap: .5rem; padding: .35rem .5rem .35rem 1rem; min-height: 46px; font-size: .95rem; }
+.cart-count { min-width: 32px; height: 32px; font-size: .85rem; }
+.menu-btn { width: 42px; height: 42px; }
+.bar { min-height: 64px; gap: .5rem; }
+@media (max-width: 420px) {
+  .logo { font-size: .78rem; letter-spacing: .05em; }
+  .cart-pill { padding: .3rem .4rem .3rem .8rem; min-height: 42px; font-size: .88rem; gap: .4rem; }
+  .cart-count { min-width: 28px; height: 28px; font-size: .78rem; }
+  .menu-btn { width: 38px; height: 38px; }
+  .bar-actions { gap: 2px; }
+}
+@media (min-width: 700px) { .logo { font-size: 1.12rem; letter-spacing: .16em; } .cart-pill { min-height: 52px; font-size: 1.02rem; padding-left: 1.3rem; } .cart-count { min-width: 36px; height: 36px; } }
+
+/* badges: small and out of the way */
+.badges { top: 8px; left: 8px; flex-direction: row; flex-wrap: wrap; gap: 4px; max-width: calc(100% - 16px); }
+.badge { font-size: .5rem; letter-spacing: .08em; padding: .26rem .5rem; border-radius: 6px; line-height: 1.2; background: rgba(4, 8, 6, .78); }
+
+/* compact cards */
+.grid { gap: 10px; }
+.card { border-radius: 20px; }
+.card-img { aspect-ratio: 1 / 1.08; border-radius: 20px 20px 6px 6px; }
+.card-body { padding: 10px 10px 12px; gap: 5px; }
+.card-cat { font-size: .52rem; letter-spacing: .14em; }
+.card-name { font-size: .88rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.card-desc { color: var(--muted); font-size: .76rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.card-perk { color: var(--green); font-size: .68rem; font-weight: 600; line-height: 1.3; }
+.card-foot { padding-top: 6px; }
+.card .price { font-size: .98rem; }
+.plus { width: 38px; height: 38px; border-radius: 12px; font-size: 1.35rem; }
+@media (min-width: 760px) { .grid { gap: 16px; } .card-body { padding: 12px 14px 14px; } .card-name { font-size: 1rem; } .card-desc { font-size: .84rem; } .plus { width: 42px; height: 42px; } .badge { font-size: .56rem; } .card .price { font-size: 1.1rem; } }
+
+/* spotlight sits right under the 01/02/03 row */
+#spotlight { padding-block: 0 clamp(2rem, 5vw, 3.5rem); }
+.nums { padding-block: 1.8rem 1.6rem; }
+.hero { border-bottom: 0; }
+.spot { border-radius: 28px; padding: 20px; gap: 16px; }
+.spot .tag { font-size: .7rem; }
+
+/* about + vip photo slots */
+.about-grid.solo { grid-template-columns: minmax(0, 1fr); }
+.about-grid.solo .about-copy { max-width: 38rem; }
+.photo-slot { margin-top: 1.6rem; width: 100%; max-width: 38rem; border-radius: 22px; overflow: hidden; border: 1px solid var(--line2); background: #070d09; position: relative; }
+.photo-slot.sq { aspect-ratio: 1 / 1; }
+.photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-slot.empty { border-style: dashed; border-color: rgba(217, 184, 95, .35); display: grid; place-items: center; text-align: center; color: var(--muted); font-size: .85rem; padding: 1rem; }
+.vip-photo { aspect-ratio: 3 / 4; width: min(300px, 80%); justify-self: center; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #070d09; display: grid; place-items: center; text-align: center; color: var(--muted); font-size: .85rem; padding: 0; }
+.vip-photo.empty { border-style: dashed; border-color: rgba(217, 184, 95, .35); padding: 1rem; }
+.vip-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* neater size picker: calm dark UI, green only for the chosen size */
+.sizepick { gap: 1rem; }
+.sp-top { display: flex; gap: .9rem; align-items: center; padding-right: 2.2rem; }
+.sp-top img { width: 64px; height: 72px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line2); background: #070d09; flex: none; }
+.sp-top > div { min-width: 0; }
+.sp-eyebrow { font-size: .6rem; letter-spacing: .18em; color: var(--muted); }
+.sizepick h3 { font-size: 1.02rem; letter-spacing: 0; line-height: 1.25; margin-top: .15rem; overflow-wrap: anywhere; }
+.sizepick .price { font-size: 1rem; color: var(--text); margin-top: .25rem; }
+.sizepick .sizes { grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 8px; padding-top: 1rem; border-top: 1px solid var(--line2); }
+.sizepick .size { height: 46px; border-radius: 12px; background: rgba(255, 255, 255, .03); color: var(--text); font-weight: 600; font-size: .95rem; }
+.sizepick .size:hover:not(:disabled) { border-color: rgba(255, 255, 255, .35); }
+.size.on, .sizepick .size.on { background: rgba(34, 213, 102, .14); border-color: var(--green); color: var(--green); box-shadow: none; }
+.sp-qty { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: .9rem; }
+.sizepick .btn { min-height: 48px; font-size: .95rem; }
+.sizepick .sizes.need { animation: shake .3s; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); border-radius: 99px; padding: .55rem 1rem; font-size: .88rem; font-weight: 600; background: rgba(255,255,255,.03); transition: border-color .15s, color .15s; }
+.chip:hover { border-color: var(--green); color: var(--green); }
+.chip i { font-style: normal; color: var(--muted); font-size: .75rem; margin-left: .3rem; }
+.sizepick .sizes { grid-template-columns: repeat(auto-fit, minmax(40px, 1fr)); gap: 6px; }
+.sizepick .size { border-color: rgba(255, 255, 255, .14); }
+.modal:has(.sizepick) { border-color: rgba(255, 255, 255, .12); }
+.sizepick .btn-ghost { border-color: rgba(255, 255, 255, .16); }

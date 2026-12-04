@@ -56,6 +56,10 @@
   }
 
   /* VIP */
+  const ai = imgUrl(s.about_image);
+  if (ai) { const el = $('#aboutPhoto'); el.className = 'photo-slot sq'; el.innerHTML = '<img src="' + esc(ai) + '" alt="ODG JERSEYS" loading="lazy" decoding="async">'; }
+  const vi = imgUrl(s.vip_card_image);
+  if (vi) { const el = $('#vipPhoto'); el.className = 'vip-photo'; el.innerHTML = '<img src="' + esc(vi) + '" alt="ODG VIP thank-you card" loading="lazy" decoding="async">'; }
   const pct = Number(s.vip_discount) || 10;
-  ['vipPct', 'vipPct2', 'vipPct3'].forEach((id) => { $('#' + id).textContent = pct; });
+  ['vipPct2', 'vipPct3'].forEach((id) => { $('#' + id).textContent = pct; });
 })();

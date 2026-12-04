@@ -21,6 +21,8 @@
     hero_subtext: 'Your plug for premium and affordable jerseys.',
     hero_cta: 'Explore Collection',
     hero_image: '',
+    about_image: '',
+    vip_card_image: '',
     promo_enabled: true,
     promo_title: 'Retro Season Is On',
     promo_text: 'Classic shirts from football’s golden eras, priced for everyday wear.',

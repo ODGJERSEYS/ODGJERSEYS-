@@ -259,16 +259,15 @@
   /* ------------------------------------------------------------------ product card + size picker */
   const catShort = (slug) => catName(slug).replace(/\s*jerseys?$/i, '');
   function cardHTML(p) {
-    const vip = Number(state.data.settings.vip_discount) || 10;
     let tags = p.sold_out ? [] : [p.is_new && 'New', p.is_best_seller && 'Best Seller'].filter(Boolean);
-    if (!p.sold_out && !tags.length) tags = [catShort(p.category)];
     const badges = (p.sold_out ? '<span class="badge out">Sold Out</span>' : '') + tags.map((t) => '<span class="badge">' + esc(t) + '</span>').join('');
+    const desc = String(p.description || '').trim();
     return '<article class="card' + (p.sold_out ? ' is-out' : '') + '" data-id="' + esc(p.id) + '">' +
-      '<a class="card-img" href="' + productUrl(p) + '" aria-label="' + esc(p.name) + '"><img src="' + esc(productImages(p)[0]) + '" alt="' + esc(p.name) + ' jersey" width="480" height="600" loading="lazy" decoding="async"><div class="badges">' + badges + '</div></a>' +
-      '<div class="card-body"><p class="card-cat">' + esc(catName(p.category)) + '</p>' +
+      '<a class="card-img" href="' + productUrl(p) + '" aria-label="' + esc(p.name) + '"><img src="' + esc(productImages(p)[0]) + '" alt="' + esc(p.name) + ' jersey" width="480" height="528" loading="lazy" decoding="async">' + (badges ? '<div class="badges">' + badges + '</div>' : '') + '</a>' +
+      '<div class="card-body"><p class="card-cat">' + esc(catShort(p.category)) + '</p>' +
       '<h3 class="card-name"><a href="' + productUrl(p) + '">' + esc(p.name) + '</a></h3>' +
-      '<ul class="perks"><li>\u2705 Premium Quality</li><li>\u2705 Nationwide Delivery</li><li>\u2705 Free VIP Discount Card Included</li></ul>' +
-      '<p class="vip-line">Get ' + vip + '% OFF your next order when you scan the card inside your package.</p>' +
+      (desc ? '<p class="card-desc">' + esc(desc) + '</p>' : '') +
+      '<p class="card-perk">\u2713 Free VIP discount card included</p>' +
       '<div class="card-foot"><span class="price">' + naira(p.price) + '</span><button class="plus" data-add aria-label="Choose a size for ' + esc(p.name) + '"' + (p.sold_out ? ' disabled' : '') + '>+</button></div></div></article>';
   }
   function orderOne(p, size, qty) {
@@ -278,18 +277,23 @@
     });
   }
   function openSizePicker(p) {
-    let size = '';
-    const m = modal('<button class="modal-x" data-close aria-label="Close">' + ICONS.x + '</button><div class="sizepick"><p class="sp-eyebrow">Select your size</p><h3>' + esc(p.name) + '</h3><p class="price">' + naira(p.price) + '</p>' +
+    let size = '', qty = 1;
+    const m = modal('<button class="modal-x" data-close aria-label="Close">' + ICONS.x + '</button><div class="sizepick">' +
+      '<div class="sp-top"><img src="' + esc(productImages(p)[0]) + '" alt="" width="72" height="80"><div><p class="sp-eyebrow">Select your size</p><h3>' + esc(p.name) + '</h3><p class="price">' + naira(p.price) + '</p></div></div>' +
       '<div class="sizes" id="spSizes" role="radiogroup" aria-label="Size">' + (p.sizes || []).map((s) => '<button type="button" class="size" role="radio" aria-checked="false" data-s="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>' +
-      '<button class="btn btn-wa btn-lg btn-block" id="spWa"><span>Order this jersey on WhatsApp</span><span aria-hidden="true">\u2197</span></button>' +
+      '<div class="sp-qty"><span>Quantity</span><div class="qty" role="group" aria-label="Quantity"><button type="button" id="spDec" aria-label="Decrease quantity">\u2212</button><span id="spQ">1</span><button type="button" id="spInc" aria-label="Increase quantity">+</button></div></div>' +
+      '<button class="btn btn-wa btn-block" id="spWa"><span>Order on WhatsApp</span><span aria-hidden="true">\u2197</span></button>' +
       '<button class="btn btn-ghost btn-block" id="spAdd" style="justify-content:center">Add to cart</button></div>', { label: 'Select your size' });
     const need = () => { if (size) return false; const b = m.$('#spSizes'); b.classList.remove('need'); void b.offsetWidth; b.classList.add('need'); toast('Pick a size first', 'err'); return true; };
     m.$('#spSizes').addEventListener('click', (e) => {
       const b = e.target.closest('.size'); if (!b) return; size = b.dataset.s;
       m.$$('.size').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
     });
-    m.$('#spAdd').addEventListener('click', () => { if (need()) return; Cart.add(p.id, size, 1); toast(p.name + ' (' + size + ') added to cart'); m.close(); });
-    m.$('#spWa').addEventListener('click', () => { if (need()) return; const sz = size; m.close(); orderOne(p, sz, 1); });
+    const setQ = (n) => { qty = Math.max(1, Math.min(20, n)); m.$('#spQ').textContent = qty; };
+    m.$('#spDec').addEventListener('click', () => setQ(qty - 1));
+    m.$('#spInc').addEventListener('click', () => setQ(qty + 1));
+    m.$('#spAdd').addEventListener('click', () => { if (need()) return; Cart.add(p.id, size, qty); toast(p.name + ' (' + size + ') added to cart'); m.close(); });
+    m.$('#spWa').addEventListener('click', () => { if (need()) return; const sz = size, q = qty; m.close(); orderOne(p, sz, q); });
   }
   function bindCards(root) {
     root.addEventListener('click', (e) => {
