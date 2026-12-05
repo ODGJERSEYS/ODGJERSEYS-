@@ -432,3 +432,8 @@ input[type=checkbox] { width: 20px; height: 20px; min-height: 0; accent-color: v
 .sizepick .size { border-color: rgba(255, 255, 255, .14); }
 .modal:has(.sizepick) { border-color: rgba(255, 255, 255, .12); }
 .sizepick .btn-ghost { border-color: rgba(255, 255, 255, .16); }
+
+.home-search { display: flex; gap: 8px; margin-bottom: 1.6rem; }
+.home-search input { flex: 1; min-width: 0; height: 50px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--text); padding: 0 1rem; font-size: 1rem; }
+.home-search input:focus { outline: none; border-color: var(--green); }
+.home-search button { flex: none; height: 50px; padding: 0 1.2rem; border-radius: 16px; border: 0; background: linear-gradient(135deg, var(--gold-hi), var(--gold-lo)); color: var(--ink-gold); font-weight: 800; }

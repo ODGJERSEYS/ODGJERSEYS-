@@ -17,5 +17,5 @@ window.ODG_CONFIG = {
   SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InltbG13bGl6eGhoYnpjYnBndHZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMzc3NDksImV4cCI6MjExMTkxMzc0OX0.MCEGfhOg371R2uofDFu82HFahrF1AZMeEs9kZve7Hgw",
 
   // Your live domain, no trailing slash (used for SEO tags), e.g. "https://odgjerseys.com"
-  SITE_URL: ""
+  SITE_URL: "https://www.odgjerseys.com.ng"
 };
